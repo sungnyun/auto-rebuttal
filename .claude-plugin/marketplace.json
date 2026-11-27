@@ -1,0 +1,15 @@
+{
+  "name": "auto-rebuttal",
+  "owner": {
+    "name": "Sungnyun Kim",
+    "url": "https://github.com/sungnyun"
+  },
+  "plugins": [
+    {
+      "name": "auto-rebuttal",
+      "source": "./",
+      "description": "Stress-test your paper rebuttal with simulated reviewers, an area chair, and a reviser.",
+      "category": "research"
+    }
+  ]
+}

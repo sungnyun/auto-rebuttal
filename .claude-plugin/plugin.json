@@ -1,0 +1,19 @@
+{
+  "name": "auto-rebuttal",
+  "version": "0.1.0",
+  "description": "Stress-test your paper rebuttal before you post it: simulated reviewers judge your responses against criteria they commit to first, a simulated area chair writes the meta-review, and a reviser proposes evidence-grounded edits.",
+  "author": {
+    "name": "Sungnyun Kim",
+    "url": "https://github.com/sungnyun"
+  },
+  "license": "MIT",
+  "keywords": [
+    "rebuttal",
+    "peer-review",
+    "research",
+    "openreview",
+    "academic"
+  ],
+  "homepage": "https://github.com/sungnyun/auto-rebuttal",
+  "repository": "https://github.com/sungnyun/auto-rebuttal"
+}

@@ -1,0 +1,15 @@
+{
+  "venue": "ICLR 2027",
+  "title": "Your paper title",
+  "reviewers": null,
+  "scale": "1 = clear rejection, 2 = weak rejection, 3 = weak acceptance, 4 = clear acceptance. Confidence 1-5.",
+  "acceptRate": "30%",
+  "revised": true,
+  "charLimit": 5000,
+  "models": { "reviewer": "opus", "areaChair": "fable", "reviser": "opus" },
+  "criteriaFirst": true,
+  "reviewerBand": false,
+  "acPersonas": false,
+  "revise": true,
+  "cannotVerify": "partial"
+}
