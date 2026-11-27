@@ -137,6 +137,12 @@ One measured run used a 25-page paper, 3 reviewers, the default settings and Opu
 
 Claude Code reported about USD 6.6 for the run at API rates. `reviewerBand` adds roughly two reviewer passes per reviewer. `acPersonas` adds two area chair passes.
 
+## Data handling
+
+- Your paper, reviews and responses are read only by Claude, inside your own Claude Code session and its subagents. The plugin sends nothing anywhere else and makes no network calls of its own.
+- Locally it runs `pdftotext` (if installed) to convert the paper to text, and `python3 scripts/report.py` to write the Markdown reports. Both read and write only inside your run folder.
+- Results are written to `runs/<run>/outputs/` in your project. The plugin keeps no other copy.
+
 ## Limitations
 
 - **It is a simulation, not a prediction.** The scores and the accept probability are model judgments and have not been calibrated against real outcomes.
