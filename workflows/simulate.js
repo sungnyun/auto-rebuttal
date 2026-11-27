@@ -2,10 +2,10 @@ export const meta = {
   name: 'simulate-run',
   description: 'Simulate reviewers reading your rebuttal, an area chair meta-review, and targeted revision suggestions',
   whenToUse:
-    'Invoked by the auto-rebuttal simulate skill, which stages the inputs and passes the role texts. Requires args {dir, paper, reviewers, venue, title, scale, acceptRate, revised, roles:{reviewer, areaChair, reviser}} and optional {models, criteriaFirst, reviewerBand, acPersonas, revise, charLimit, cannotVerify}.',
+    'Invoked by the auto-rebuttal simulate skill, which stages the inputs and passes the role texts. Requires args {dir, paper, reviewers, venue, title, scale, acceptRate, revised, roles:{reviewer, areaChair, reviser}} and optional {models, criteriaFirst, reviewerMode, acPersonas, revise, charLimit, cannotVerify}.',
   phases: [
     { title: 'Commit criteria', detail: 'each reviewer splits its review into concerns and fixes what would resolve each, before seeing the response' },
-    { title: 'Judge response', detail: 'each reviewer judges the response to it against its own criteria (optionally also a generous and a strict reading)' },
+    { title: 'Judge response', detail: 'each reviewer judges the response to it against its own criteria' },
     { title: 'Area chair', detail: 'meta-review over all threads' },
     { title: 'Revise', detail: 'targeted, evidence-grounded edits to the rebuttal' },
   ],
@@ -24,7 +24,7 @@ const PAPER = A.paper.startsWith('/') ? A.paper : `${DIR}/${A.paper}`
 const REVIEWERS = A.reviewers
 const M = Object.assign({ reviewer: 'opus', areaChair: 'fable', reviser: 'opus' }, A.models || {})
 const CRITERIA_FIRST = A.criteriaFirst !== false
-const BAND = !!A.reviewerBand
+const MODE = A.reviewerMode === 'generous' ? 'generous' : 'standard'
 const REVISE = A.revise !== false
 const PERSONAS = A.acPersonas ? ['inclusive', 'conformist', 'authoritarian'] : ['inclusive']
 const review = r => `${DIR}/reviews/${r}.md`
@@ -163,12 +163,11 @@ Return the structured Phase 1 result.`
 }
 
 const READING = {
-  as_written: '',
-  generous: 'Reading for this run: generous. Read the response as a reviewer who engages with it in good faith and is open to changing their mind. Credit specific, plausible answers even when you cannot fully verify them, and say where you did. Apply the generous rating rule: raise by one point when every one of your rating drivers is resolved, or partially resolved with concrete new evidence, even if other concerns stay open.',
-  strict: 'Reading for this run: strict. Read the response as a reviewer who needs to be convinced. Credit only evidence you located in the paper or a concrete, checkable result; treat everything else as not yet shown. Apply the strict rating rule.',
+  standard: '',
+  generous: 'Mode for this run: generous. Read the response as a reviewer who engages with it in good faith and is open to changing their mind. Credit specific, plausible answers even when you cannot fully verify them, and say where you did. Apply the generous rating rule.',
 }
 
-function phase2Prompt(r, commitments, reading = 'as_written') {
+function phase2Prompt(r, commitments, reading = MODE) {
   const committed = commitments
     ? `Your Phase 1 commitments (fixed; do not change the criteria):\n\n${JSON.stringify(commitments, null, 2)}`
     : 'There was no separate Phase 1. First split your review into concerns and fix a resolution criterion for each from the paper and your review alone, then read the response and judge it.'
@@ -193,7 +192,7 @@ function acPrompt(results, persona) {
   const showPaper = persona !== 'conformist'
   const showUpdates = persona !== 'authoritarian'
   const updates = results.map(x => `=== Reviewer ${x.reviewer} after the rebuttal (simulated) ===
-Rating: ${x.phase2.rating_before} -> ${x.phase2.rating_after} (confidence ${x.phase2.confidence})${x.band ? `; generous reading ${x.band.generous}, strict reading ${x.band.strict}` : ''}\nStance of the original review: ${x.phase1 ? x.phase1.stance : 'unknown'}; rating rests mostly on: ${x.phase1 && x.phase1.rating_drivers ? x.phase1.rating_drivers.join(', ') : 'unknown'}
+Rating: ${x.phase2.rating_before} -> ${x.phase2.rating_after} (confidence ${x.phase2.confidence}; ${MODE} mode)\nStance of the original review: ${x.phase1 ? x.phase1.stance : 'unknown'}; rating rests mostly on: ${x.phase1 && x.phase1.rating_drivers ? x.phase1.rating_drivers.join(', ') : 'unknown'}
 Comment to authors:
 ${x.phase2.comment_to_authors}
 
@@ -223,7 +222,6 @@ function reviserPrompt(results, acs) {
   const sim = results.map(x => ({
     reviewer: x.reviewer,
     rating: `${x.phase2.rating_before} -> ${x.phase2.rating_after}`,
-    band: x.band ? { generous: x.band.generous, strict: x.band.strict } : undefined,
     stance: x.phase1 ? x.phase1.stance : undefined,
     rating_drivers: x.phase1 ? x.phase1.rating_drivers : undefined,
     concerns: (x.phase1 ? x.phase1.concerns : []).map(c => ({ id: c.id, severity: c.severity, criterion: c.resolution_criterion })),
@@ -267,13 +265,8 @@ const threads = await pipeline(
     : Promise.resolve(null),
   (p1, r) => (CRITERIA_FIRST && !p1)
     ? null
-    : parallel((BAND ? ['as_written', 'generous', 'strict'] : ['as_written']).map(reading => () =>
-        agent(phase2Prompt(r, p1, reading), { label: `judge:${r}${reading === 'as_written' ? '' : ':' + reading}`, phase: 'Judge response', schema: PHASE2_SCHEMA, model: M.reviewer })))
-      .then(([p2, generous, strict]) => p2 && {
-        reviewer: r, phase1: p1, phase2: p2,
-        band: BAND ? { generous: generous && generous.rating_after, strict: strict && strict.rating_after,
-                       generous_verdicts: generous && generous.verdicts, strict_verdicts: strict && strict.verdicts } : null,
-      }),
+    : agent(phase2Prompt(r, p1), { label: `judge:${r}`, phase: 'Judge response', schema: PHASE2_SCHEMA, model: M.reviewer })
+      .then(p2 => p2 && { reviewer: r, mode: MODE, phase1: p1, phase2: p2 }),
 )
 const results = threads.filter(Boolean)
 const missing = REVIEWERS.filter(r => !results.some(x => x.reviewer === r))
@@ -296,4 +289,4 @@ if (REVISE) {
   if (!reviser) log('The reviser returned no result')
 }
 
-return { reviewers: results, missing, areaChair: acs, reviser }
+return { mode: MODE, reviewers: results, missing, areaChair: acs, reviser }

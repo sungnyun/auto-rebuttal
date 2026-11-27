@@ -72,15 +72,15 @@ Then read the response as a whole and report:
 
 ### Rating
 
-Start from your original rating. The default is no change.
+Start from your original rating. The default is no change. Real reviewers keep their rating more often than they change it. Move it only when your assessment changed. Do not raise it to be agreeable, and do not hold it down out of stubbornness.
 
 - **Raise** the rating only when the concerns that drove it, meaning the critical and major ones, are resolved with evidence. A resolved minor concern does not move a rating.
 - **Lower** the rating when the response exposes a new problem or makes a claim the paper contradicts, or when its answer to a critical concern confirms the concern.
-- **Keep** the rating otherwise. Real reviewers keep their rating more often than they change it. Move it only when your assessment changed. Do not raise it to be agreeable, and do not hold it down out of stubbornness.
+- **Keep** the rating otherwise.
 
-The task message may set a reading for the run, and a reading can change these rules:
-- **generous**: raise the rating by one point when every one of your rating drivers is resolved, or partially resolved with concrete new evidence. Other open concerns, including other major ones, do not block the raise. Lower it only for a contradicted claim.
-- **strict**: raise only when every critical and major concern is resolved with evidence you located in the paper.
+**Raising to the top of the scale takes more.** To move to the highest rating, such as "clear acceptance", every critical and major concern must be resolved with evidence in the paper, and no concern may remain open beyond a minor one. A reviewer who already recommends acceptance rarely moves higher, because answering their remaining questions confirms the rating rather than raising it.
+
+The task message may set the **generous** mode, which replaces the Raise rule above. In that mode, raise the rating by one point when every one of your rating drivers is resolved, or partially resolved with concrete new evidence, even if other concerns stay open. The rule for the top of the scale still applies.
 
 Use the venue's rating scale exactly as the task message gives it.
 

@@ -60,7 +60,7 @@ runs/r1/  →  summary.md + revision_plan.md  →  you edit  →  runs/r2/  → 
 
 - **Iterate.** Copy `inputs/` to the next run folder, apply the edits you agree with, and run again. The report says what changed since the previous run.
 - **Test a what-if.** Want to know if a new appendix table or a reworded answer would land? Put it in a copy of the inputs and run that copy. Your real files stay untouched, and the run is labeled hypothetical.
-- **See the range.** Turn on `reviewerBand` to add a generous and a strict reading of each reviewer. You get a range instead of a single number. Turn on `acPersonas` to see whether the decision holds when the area chair leans on the reviewers or on its own reading.
+- **Choose how hard the reviewers are.** Reviewers judge your response in `standard` mode by default: a reviewer raises its rating only when the major concerns behind it are answered with evidence, which is how most real reviewers behave. Switch to `generous` to see what a reviewer who meets you halfway would do. Turn on `acPersonas` to see whether the decision holds when the area chair leans on the reviewers or on its own reading.
 
 ## What you get
 
@@ -68,7 +68,7 @@ Each run writes to `runs/<run>/outputs/`:
 
 | File | Contents |
 |---|---|
-| `summary.md` | Ratings before and after for each reviewer (with the range, if enabled), the area chair's recommendation, claims the paper does not support, open concerns, and pivotal reviewers |
+| `summary.md` | Ratings before and after for each reviewer, the area chair's recommendation, claims the paper does not support, open concerns, and pivotal reviewers |
 | `reviewer_<ID>.md` | The committed criteria and a verdict for each concern with its basis. Also risky promises, tone issues, and what would raise the score (marked feasible in the rebuttal or needing new work). Plus the comment the reviewer would post and the updated review |
 | `meta_review.md` | The meta-review, the disagreements between reviewers classified by type, and the passages likely to backfire |
 | `revision_plan.md` | Prioritized edits, each with the text to replace, the new text and its sources. `[PLACEHOLDER]` marks evidence you must supply. Also the promise ledger, consistency fixes, and length against the venue limit |
@@ -109,11 +109,11 @@ The pipeline runs as a Claude Code workflow. Workflows are available on paid pla
 | `reviewers` | all files in `reviews/` | Reviewer IDs to simulate. Any number works; name a subset to rerun only some reviewers. |
 | `scale` | (required) | The venue's rating scale, written out. |
 | `acceptRate` | (required) | The venue's approximate acceptance rate, such as `"30%"`. |
-| `revised` | `false` | `true` if the paper file is the revision you upload with the rebuttal. |
+| `revised` | `false` | `true` only if the paper file is the uploaded revision that actually contains the changes your response claims. If you only promise changes, keep it `false`, or reviewers will read every promised change as a claim the paper contradicts. |
 | `charLimit` | `null` | The character limit per response, if the venue has one. |
 | `models` | `{reviewer: "opus", areaChair: "fable", reviser: "opus"}` | Any model alias or ID your Claude Code accepts. |
 | `criteriaFirst` | `true` | Reviewers commit their criteria before they read the response. |
-| `reviewerBand` | `false` | Adds two readings for each reviewer, giving a rating range. The generous reviewer raises by one point once the concerns its rating rests on are resolved or partly resolved with concrete evidence. The strict reviewer raises only when every major concern is resolved with evidence in the paper. Costs about two extra reviewer passes. |
+| `reviewerMode` | `"standard"` | `"standard"` raises a rating only when the major concerns behind it are resolved with evidence. `"generous"` raises it by one point once the concerns it rests on are resolved or partly resolved with concrete evidence, even if others stay open. Either way, moving to the top of the scale needs every major concern resolved in the paper. |
 | `acPersonas` | `false` | Adds a conformist area chair (follows the reviewers, does not read the paper) and an authoritarian one (reads the paper, ignores the reviewer updates). |
 | `revise` | `true` | Runs the reviser. |
 | `cannotVerify` | `"partial"` | How reviewers treat results that appear only in the response: `"partial"` or `"credit"`. |
@@ -137,7 +137,7 @@ One measured run used a 25-page paper, 3 reviewers, the default settings and Opu
 | The eight agents | 0.49M | 1.9M | 0.10M |
 | The orchestrating session | 0.11M | 1.9M | 0.03M |
 
-Claude Code reported about USD 6.6 for the run at API rates. `reviewerBand` adds roughly two reviewer passes per reviewer. `acPersonas` adds two area chair passes.
+Claude Code reported about USD 6.6 for the run at API rates. `acPersonas` adds two area chair passes.
 
 ## Data handling
 
@@ -149,6 +149,7 @@ Claude Code reported about USD 6.6 for the run at API rates. `reviewerBand` adds
 
 - **It is a simulation, not a prediction.** The scores and the accept probability are model judgments and have not been calibrated against real outcomes.
 - **Real reviewers can move more than the simulated ones.** Simulated reviewers tend to keep their ratings. AgentReview also found that rebuttals moved simulated scores very little. A rating that holds in the simulation is weak evidence that your response failed.
+- **Real reviewers often do not respond at all.** Many never read the rebuttal or never update their review, so a rating can stay put even when the response would have earned a higher one. A simulated reviewer always reads the response, so it may predict a raise that a real, absent reviewer never gives.
 - **There is no discussion between reviewers.** Real reviewers read each other and converge. Here each reviewer is isolated, and only the area chair sees everything.
 - **One run is one sample.** Read a single one-point move as noise unless it repeats.
 - **Venue policy comes first.** Reviews are confidential, and some venues restrict sharing them with AI services. Check your venue's policy, and never commit or share the `runs/` folder.

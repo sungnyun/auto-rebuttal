@@ -8,7 +8,7 @@
   "charLimit": 5000,
   "models": { "reviewer": "opus", "areaChair": "fable", "reviser": "opus" },
   "criteriaFirst": true,
-  "reviewerBand": false,
+  "reviewerMode": "standard",
   "acPersonas": false,
   "revise": true,
   "cannotVerify": "partial"

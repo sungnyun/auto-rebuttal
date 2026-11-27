@@ -39,14 +39,13 @@ def main(src, dst):
     s = ["# Rebuttal simulation", "", f"_{NOT_CALIBRATED}_", ""]
     if res.get("missing"):
         s += [f"**Incomplete:** no result for {', '.join(res['missing'])}.", ""]
-    band = any(r.get("band") for r in revs)
-    head = ["Reviewer", "Stance", "Before", "After", "Confidence"] + (["Generous", "Strict"] if band else [])
+    if res.get("mode"):
+        s += [f"Reviewer mode: **{res['mode']}**.", ""]
+    head = ["Reviewer", "Stance", "Rating drivers", "Before", "After", "Confidence"]
     rows = []
     for r in revs:
-        p1, p2, b = r.get("phase1") or {}, r["phase2"], r.get("band") or {}
-        row = [r["reviewer"], p1.get("stance", ""), p2["rating_before"], p2["rating_after"], p2["confidence"]]
-        if band:
-            row += [b.get("generous"), b.get("strict")]
+        p1, p2 = r.get("phase1") or {}, r["phase2"]
+        row = [r["reviewer"], p1.get("stance", ""), ", ".join(p1.get("rating_drivers") or []), p2["rating_before"], p2["rating_after"], p2["confidence"]]
         rows.append(row)
     s += ["## Ratings", ""] + table(head, rows) + [""]
     if acs:

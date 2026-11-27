@@ -37,11 +37,11 @@ Read `auto-rebuttal.json` in the project root. A template is at `${CLAUDE_PLUGIN
 | `reviewers` | optional list of reviewer IDs to simulate, for example `["R1", "R3"]`. Omit it or set `null` to use every file in `reviews/`. |
 | `scale` | the venue's rating scale, written out exactly. Never guess it, since scores are meaningless on the wrong scale. |
 | `acceptRate` | the venue's approximate acceptance rate, for example `"30%"` |
-| `revised` | `true` if the paper file is a revised version that the authors upload with the rebuttal |
+| `revised` | `true` only if the paper file is the revision that actually contains the changes the response claims. If the response only promises changes, or the revision was never uploaded, set `false`: otherwise reviewers treat every promised change as a claim the paper contradicts. When unsure, ask the user. |
 | `charLimit` | per-response character limit, or `null` |
 | `models` | `{reviewer, areaChair, reviser}`. Defaults are `opus`, `fable`, `opus`. Use any model alias or ID the user's Claude Code accepts. |
 | `criteriaFirst` | default `true`: reviewers commit their criteria before reading the response |
-| `reviewerBand` | default `false`: also run a generous and a strict reading per reviewer, for a rating range. Costs about two more reviewer passes. |
+| `reviewerMode` | `"standard"` (default) or `"generous"`. Standard raises a rating only when the major concerns behind it are resolved with evidence. Generous raises it by one point once the concerns it rests on are resolved or partly resolved with concrete evidence, even if others stay open. |
 | `acPersonas` | default `false`: also run a conformist and an authoritarian area chair. Costs two more area chair passes. |
 | `revise` | default `true`: run the reviser |
 | `cannotVerify` | `"partial"` (default) or `"credit"`: how reviewers treat results that appear only in the response |
@@ -101,7 +101,7 @@ If Python is missing, write the same files yourself: `summary.md`, `reviewer_<ID
 
 Report to the user in this order:
 
-1. The rating table, before to after for each reviewer (with the generous and strict range if run), then the area chair's recommendation and score.
+1. The rating table, before to after for each reviewer, with the reviewer mode, then the area chair's recommendation and score.
 2. Claims in the response that the paper does not support. Check each one against the paper yourself and say which hold up. Simulated reviewers make mistakes too.
 3. Concerns still open, starting with the critical and major concerns of the pivotal reviewers.
 4. The top three edits from `revision_plan.md`, plus any promise the ledger marks `unbacked`.
