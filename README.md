@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src=".claude-plugin/icon.png" width="128" alt="auto-rebuttal icon">
+
 # auto-rebuttal
 
 **Rehearse your rebuttal against your actual reviewers, before you post it.**
