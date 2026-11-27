@@ -1,5 +1,6 @@
 {
   "name": "auto-rebuttal",
+  "description": "auto-rebuttal: rehearse your paper rebuttal against simulated reviewers and an area chair before you post it.",
   "owner": {
     "name": "Sungnyun Kim",
     "url": "https://github.com/sungnyun"
