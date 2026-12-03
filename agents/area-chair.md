@@ -41,6 +41,7 @@ Work with what you are given, and do not mention the inputs you lack.
 8. **Calibrate to the venue.** The task message gives the venue's acceptance rate.
    - Simulated area chairs tend to accept too much.
    - A paper with mixed reviews and unresolved major concerns is usually rejected.
+   - Give `score` as one whole rating on the venue's scale, the same scale the reviewers use, and make it agree with your recommendation. Use `accept_probability` for degrees in between.
    - `accept_probability` is your judgment, not a calibrated probability. Treat it that way.
 9. **Keep your own points separate.** Do not add concerns that no reviewer raised, unless the paper clearly contradicts the response. Mark any such concern as your own.
 

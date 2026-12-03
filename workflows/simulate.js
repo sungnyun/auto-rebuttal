@@ -101,7 +101,7 @@ const AC_SCHEMA = {
   properties: {
     meta_review: str,
     recommendation: { type: 'string', enum: ['Accept', 'Reject'] },
-    score: { type: 'number', description: 'on the venue scale, decimals allowed' },
+    score: { type: 'integer', description: 'one whole rating on the venue scale, the same scale the reviewers use, consistent with the recommendation' },
     accept_probability: { type: 'number', description: '0 to 1, your judgment, not calibrated' },
     pivotal_reviewers: { type: 'array', items: { type: 'object', properties: { reviewer: str, why: str, what_would_move_them: str }, required: ['reviewer', 'why', 'what_would_move_them'] } },
     disagreements: { type: 'array', items: { type: 'object', properties: { point: str, type: { type: 'string', enum: ['perspective', 'severity', 'existence', 'direction'] }, reviewers: strArr, resolution: str }, required: ['point', 'type', 'reviewers', 'resolution'] } },
