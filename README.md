@@ -161,9 +161,9 @@ Tested with 20 ICLR 2027 papers and their 60 reviewers. 16 of the 60 reviewers r
 
 Standard mode rarely raises a score wrongly but misses most real raises. Generous mode finds most raises but also raises many reviewers who did not.
 
-- <sub>**TPR**: of the 16 reviewers who raised, how many the simulation also raised.</sub>
-- <sub>**FPR**: of the 44 who did not raise, how many the simulation raised anyway.</sub>
-- <sub>**Balanced accuracy**: the average of TPR and 1 − FPR. Predicting "no change" for every reviewer scores 0.50.</sub>
+- **TPR**: of the 16 reviewers who raised, how many the simulation also raised.
+- **FPR**: of the 44 who did not raise, how many the simulation raised anyway.
+- **Balanced accuracy**: the average of TPR and 1 − FPR. Predicting "no change" for every reviewer scores 0.50.
 
 <sub>**How the papers were chosen.** From ICLR 2027 submissions with 3 or 4 reviewers, an active discussion (at least two replies per reviewer beyond the reviews), and no reviewer lowering their score, we randomly drew 10 papers where at least one reviewer raised their score and 10 where no reviewer changed it, at most one paper per research area. Two papers where no reviewer responded to the rebuttal were replaced by another random draw.</sub>
 
