@@ -145,6 +145,30 @@ Claude Code reported about USD 6.6 for the run at API rates. `acPersonas` adds t
 - Locally it runs `pdftotext` (if installed) to convert the paper to text, and `python3 scripts/report.py` to write the Markdown reports. Both read and write only inside your run folder.
 - Results are written to `runs/<run>/outputs/` in your project. The plugin keeps no other copy.
 
+## Does it predict real score changes?
+
+Tested with 20 ICLR 2027 papers and their 60 reviewers. 16 of the 60 reviewers raised their score after the rebuttal. We simulated all 60 and checked, reviewer by reviewer, whether the simulated reviewer raised its score when the real one did.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/roc_dark.svg">
+  <img src="assets/roc_light.svg" width="460" alt="Standard mode and generous mode in ROC space, both above the random diagonal">
+</picture>
+
+| Mode | TPR | FPR | Precision | Balanced accuracy |
+|---|---|---|---|---|
+| Standard (default) | 0.31 (5/16) | 0.07 (3/44) | 0.62 | 0.62 |
+| Generous | 0.81 (13/16) | 0.45 (20/44) | 0.39 | 0.68 |
+
+Standard mode rarely raises a score wrongly but misses most real raises. Generous mode finds most raises but also raises many reviewers who did not.
+
+- <sub>**TPR**: of the 16 reviewers who raised, how many the simulation also raised.</sub>
+- <sub>**FPR**: of the 44 who did not raise, how many the simulation raised anyway.</sub>
+- <sub>**Balanced accuracy**: the average of TPR and 1 − FPR. Predicting "no change" for every reviewer scores 0.50.</sub>
+
+<sub>**How the papers were chosen.** From ICLR 2027 submissions with 3 or 4 reviewers, an active discussion (at least two replies per reviewer beyond the reviews), and no reviewer lowering their score, we randomly drew 10 papers where at least one reviewer raised their score and 10 where no reviewer changed it, at most one paper per research area. Two papers where no reviewer responded to the rebuttal were replaced by another random draw.</sub>
+
+<sub>**Next.** When the ICLR 2027 decisions are announced, we will run the area chair on the same 20 papers and compare its recommendations with the real decisions.</sub>
+
 ## Limitations
 
 - **It is a simulation, not a prediction.** The scores and the accept probability are model judgments and have not been calibrated against real outcomes.

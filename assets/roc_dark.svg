@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="520" viewBox="0 0 560 520" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
+<rect width="560" height="520" fill="#0d1117"/>
+<line x1="64.0" x2="64.0" y1="462.0" y2="20.0" stroke="#30363d"/>
+<line x1="64.0" x2="536.0" y1="462.0" y2="462.0" stroke="#30363d"/>
+<text x="64.0" y="482.0" font-size="13" fill="#8b949e" text-anchor="middle">0.0</text>
+<text x="54.0" y="466.0" font-size="13" fill="#8b949e" text-anchor="end">0.0</text>
+<line x1="158.4" x2="158.4" y1="462.0" y2="20.0" stroke="#30363d"/>
+<line x1="64.0" x2="536.0" y1="373.6" y2="373.6" stroke="#30363d"/>
+<text x="158.4" y="482.0" font-size="13" fill="#8b949e" text-anchor="middle">0.2</text>
+<text x="54.0" y="377.6" font-size="13" fill="#8b949e" text-anchor="end">0.2</text>
+<line x1="252.8" x2="252.8" y1="462.0" y2="20.0" stroke="#30363d"/>
+<line x1="64.0" x2="536.0" y1="285.2" y2="285.2" stroke="#30363d"/>
+<text x="252.8" y="482.0" font-size="13" fill="#8b949e" text-anchor="middle">0.4</text>
+<text x="54.0" y="289.2" font-size="13" fill="#8b949e" text-anchor="end">0.4</text>
+<line x1="347.2" x2="347.2" y1="462.0" y2="20.0" stroke="#30363d"/>
+<line x1="64.0" x2="536.0" y1="196.8" y2="196.8" stroke="#30363d"/>
+<text x="347.2" y="482.0" font-size="13" fill="#8b949e" text-anchor="middle">0.6</text>
+<text x="54.0" y="200.8" font-size="13" fill="#8b949e" text-anchor="end">0.6</text>
+<line x1="441.6" x2="441.6" y1="462.0" y2="20.0" stroke="#30363d"/>
+<line x1="64.0" x2="536.0" y1="108.4" y2="108.4" stroke="#30363d"/>
+<text x="441.6" y="482.0" font-size="13" fill="#8b949e" text-anchor="middle">0.8</text>
+<text x="54.0" y="112.4" font-size="13" fill="#8b949e" text-anchor="end">0.8</text>
+<line x1="536.0" x2="536.0" y1="462.0" y2="20.0" stroke="#30363d"/>
+<line x1="64.0" x2="536.0" y1="20.0" y2="20.0" stroke="#30363d"/>
+<text x="536.0" y="482.0" font-size="13" fill="#8b949e" text-anchor="middle">1.0</text>
+<text x="54.0" y="24.0" font-size="13" fill="#8b949e" text-anchor="end">1.0</text>
+<line x1="64" y1="462" x2="536" y2="20" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="6 6"/>
+<text x="432.2" y="143.8" font-size="16" fill="#8b949e" text-anchor="middle" transform="rotate(-43.1 432.2 143.8)">Random</text>
+<text x="300.0" y="508" font-size="15" fill="#e6edf3" text-anchor="middle">False positive rate</text>
+<text transform="translate(20 241.0) rotate(-90)" font-size="15" fill="#e6edf3" text-anchor="middle">True positive rate</text>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/></marker></defs>
+<line x1="115.9" y1="77.5" x2="78.2" y2="33.3" stroke="#8b949e" stroke-width="1.5" marker-end="url(#ah)"/>
+<text x="120.9" y="89.5" font-size="14" fill="#8b949e">Better</text>
+<circle cx="96.2" cy="323.9" r="9" fill="#e6edf3" stroke="#e6edf3" stroke-width="2"/>
+<text x="112.2" y="329.9" font-size="17" font-weight="700" fill="#e6edf3">Standard mode</text>
+<circle cx="278.5" cy="102.9" r="9" fill="#ffe600" stroke="#ffe600" stroke-width="2"/>
+<text x="294.5" y="108.9" font-size="17" font-weight="700" fill="#e6edf3">Generous mode</text>
+</svg>
